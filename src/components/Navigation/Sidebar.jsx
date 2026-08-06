@@ -1,7 +1,8 @@
 import React from 'react';
 import { useBank } from '../../context/BankContext';
 import { 
-  LayoutDashboard, 
+  Home, 
+  Wallet, 
   ArrowLeftRight, 
   CreditCard, 
   FileText, 
@@ -19,18 +20,18 @@ export default function Sidebar() {
   const { isAdmin, activeTab, setActiveTab, bankData } = useBank();
 
   const customerNavItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'transfers', label: 'Transfers & Pay', icon: ArrowLeftRight },
-    { id: 'cards', label: 'Card Hub', icon: CreditCard },
-    { id: 'loans', label: 'Loans & Credit', icon: FileText, badge: bankData.loans.length },
+    { id: 'dashboard', label: 'Home Dashboard', icon: Home },
+    { id: 'transfers', label: 'Payments & Transfers', icon: ArrowLeftRight },
+    { id: 'cards', label: 'Card Command Hub', icon: CreditCard },
+    { id: 'loans', label: 'Loans & Financing', icon: FileText, badge: bankData.loans.length },
     { id: 'savings', label: 'Savings Vaults', icon: Target },
-    { id: 'atm', label: 'Check & ATM', icon: QrCode },
-    { id: 'analytics', label: 'Analytics', icon: PieChart },
+    { id: 'atm', label: 'ATM & Check Deposit', icon: QrCode },
+    { id: 'analytics', label: 'Financial Analytics', icon: PieChart },
     { id: 'chatbot', label: 'Aura AI Assistant', icon: Bot }
   ];
 
   const adminNavItems = [
-    { id: 'admin-dashboard', label: 'Bank Overview', icon: LayoutDashboard },
+    { id: 'admin-dashboard', label: 'Bank Overview', icon: Home },
     { id: 'admin-customers', label: 'Customer Accounts', icon: Users, badge: Object.keys(bankData.personas).length - 1 },
     { id: 'admin-loans', label: 'Loan Approvals', icon: CheckSquare, badge: bankData.pendingLoans.length },
     { id: 'admin-audit', label: 'Compliance & Audit', icon: ShieldAlert },
@@ -54,7 +55,7 @@ export default function Sidebar() {
     }}>
       <div style={{ padding: '0 12px 12px 12px', borderBottom: '1px solid rgba(255,255,255,0.06)', marginBottom: '8px' }}>
         <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-          {isAdmin ? 'COMMERCIAL BANK PORTAL' : 'PERSONAL BANKING'}
+          {isAdmin ? 'BANK OF TRUST • ADMIN' : 'BANK OF TRUST • CUSTOMER'}
         </span>
       </div>
 

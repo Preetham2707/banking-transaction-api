@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BankProvider, useBank } from './context/BankContext';
+import SplashScreen from './components/SplashScreen';
 import Navbar from './components/Navigation/Navbar';
 import Sidebar from './components/Navigation/Sidebar';
 
@@ -22,6 +23,7 @@ import SystemSettings from './components/Admin/SystemSettings';
 
 function MainAppContent() {
   const { activeTab, isAdmin } = useBank();
+  const [showSplash, setShowSplash] = useState(true);
 
   const renderContent = () => {
     // Admin Routes
@@ -66,15 +68,18 @@ function MainAppContent() {
   };
 
   return (
-    <div className="app-container">
-      <Navbar />
-      <div className="main-wrapper">
-        <Sidebar />
-        <main className="content-area">
-          {renderContent()}
-        </main>
+    <>
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+      <div className="app-container">
+        <Navbar />
+        <div className="main-wrapper">
+          <Sidebar />
+          <main className="content-area">
+            {renderContent()}
+          </main>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

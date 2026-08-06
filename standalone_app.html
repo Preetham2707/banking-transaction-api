@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura Vault | Commercial Bank Management System</title>
+  <title>BANK OF TRUST | Official Commercial & Retail Banking System</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- React & Babel CDNs -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -135,12 +135,15 @@
     .data-table th { padding: 14px 18px; font-size: 0.75rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); background: rgba(15,23,42,0.4); }
     .data-table td { padding: 16px 18px; font-size: 0.875rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
 
-    .modal-overlay { position: fixed; inset: 0; background: rgba(4,7,12,0.85); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .modal-container { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1); box-shadow: 0 0 35px rgba(16,185,129,0.4); }
+      50% { transform: scale(1.04); box-shadow: 0 0 60px rgba(16,185,129,0.7); }
+      100% { transform: scale(1); box-shadow: 0 0 35px rgba(16,185,129,0.4); }
+    }
 
     @media (max-width: 900px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
   </style>
@@ -173,7 +176,7 @@
           ]
         },
         admin_manager: {
-          id: 'admin_manager', role: 'admin', name: 'Sarah Jenkins', email: 's.jenkins@auravault.bank',
+          id: 'admin_manager', role: 'admin', name: 'Sarah Jenkins', email: 's.jenkins@bankoftrust.com',
           avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80'
         }
       },
@@ -183,8 +186,7 @@
       ],
       transactions: [
         { id: 'tx_1001', customerId: 'alex_morgan', accountId: 'acc_chk_101', type: 'Credit', category: 'Salary & Income', merchant: 'TechCorp Direct Deposit', amount: 8750.00, date: '2026-08-01', status: 'Completed', description: 'Bi-weekly Payroll Deposit' },
-        { id: 'tx_1002', customerId: 'alex_morgan', accountId: 'acc_chk_101', type: 'Debit', category: 'Shopping', merchant: 'Apple Store Regent', amount: 1499.00, date: '2026-08-02', status: 'Completed', description: 'MacBook Air M3 Purchase' },
-        { id: 'tx_1003', customerId: 'alex_morgan', accountId: 'acc_sav_202', type: 'Credit', category: 'Interest', merchant: 'Aura APY Yield', amount: 572.40, date: '2026-08-01', status: 'Completed', description: 'Monthly Compound APY Credit' }
+        { id: 'tx_1002', customerId: 'alex_morgan', accountId: 'acc_chk_101', type: 'Debit', category: 'Shopping', merchant: 'Apple Store Regent', amount: 1499.00, date: '2026-08-02', status: 'Completed', description: 'MacBook Air M3 Purchase' }
       ],
       loans: [
         { id: 'ln_501', customerId: 'alex_morgan', type: 'Auto Loan', totalPrincipal: 25000, remainingBalance: 18400, interestRate: 5.2, monthlyPayment: 475.20, tenureMonths: 60, status: 'Active' }
@@ -193,19 +195,91 @@
         { id: 'pln_901', customerId: 'alex_morgan', customerName: 'Alex Morgan', creditScore: 785, type: 'Personal Expansion Loan', amount: 15000, purpose: 'Studio Upgrade', tenureMonths: 36, requestedDate: '2026-08-04', annualIncome: 145000, status: 'Pending Review' }
       ],
       savingsVaults: [
-        { id: 'vlt_01', customerId: 'alex_morgan', title: 'Emergency Safety Net', targetAmount: 50000, currentAmount: 38500, deadline: '2026-12-31', color: '#10b981' },
-        { id: 'vlt_02', customerId: 'alex_morgan', title: 'Tokyo Expedition', targetAmount: 8500, currentAmount: 6200, deadline: '2027-03-20', color: '#3b82f6' }
+        { id: 'vlt_01', customerId: 'alex_morgan', title: 'Emergency Safety Net', targetAmount: 50000, currentAmount: 38500, deadline: '2026-12-31', color: '#10b981' }
       ],
       auditLogs: [
-        { id: 'log_301', timestamp: '2026-08-05T16:22:10Z', action: 'High-Value Wire Initiated', user: 'Elena Rostova', ip: '192.168.1.104', severity: 'Normal', status: 'Verified', details: 'Wire transfer $250,000.00 to Hyperion Escrow' },
-        { id: 'log_302', timestamp: '2026-08-05T14:10:05Z', action: 'Card Limit Adjusted', user: 'Alex Morgan', ip: '10.0.4.52', severity: 'Normal', status: 'Success', details: 'Daily limit set to $15,000.00' }
+        { id: 'log_301', timestamp: '2026-08-05T16:22:10Z', action: 'High-Value Wire Initiated', user: 'Elena Rostova', ip: '192.168.1.104', severity: 'Normal', status: 'Verified', details: 'Wire transfer $250,000.00 to Hyperion Escrow' }
       ],
       bankSettings: {
-        savingsApy: 4.85, autoLoanApr: 5.20, mortgageApr: 6.40, internationalWireFee: 15.00, maxDailyWireLimit: 100000.00, systemStatus: 'Operational 99.99%'
+        bankName: 'BANK OF TRUST', savingsApy: 4.85, autoLoanApr: 5.20, mortgageApr: 6.40, internationalWireFee: 15.00, maxDailyWireLimit: 100000.00, systemStatus: 'Operational 99.99%'
       }
     };
 
+    // Splash Screen Component
+    function SplashScreen({ onComplete }) {
+      const [progress, setProgress] = useState(0);
+      const [isFading, setIsFading] = useState(false);
+
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setProgress((prev) => {
+            if (prev >= 100) {
+              clearInterval(interval);
+              return 100;
+            }
+            return prev + 5;
+          });
+        }, 80);
+
+        const timeout = setTimeout(() => {
+          setIsFading(true);
+          setTimeout(() => onComplete(), 500);
+        }, 2500);
+
+        return () => {
+          clearInterval(interval);
+          clearTimeout(timeout);
+        };
+      }, [onComplete]);
+
+      return (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 9999,
+          background: 'radial-gradient(circle at 50% 30%, #0d1527 0%, #050811 100%)',
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px',
+          opacity: isFading ? 0 : 1, transform: isFading ? 'scale(1.03)' : 'scale(1)',
+          transition: 'all 0.5s ease', pointerEvents: isFading ? 'none' : 'auto'
+        }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: '460px', width: '100%' }}>
+            
+            <div style={{
+              width: '86px', height: '86px', borderRadius: '24px',
+              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 0 50px rgba(16, 185, 129, 0.5)', marginBottom: '24px',
+              animation: 'pulseGlow 2s infinite ease-in-out',
+              color: '#042f20', fontSize: '2.5rem', fontWeight: 900
+            }}>
+              BT
+            </div>
+
+            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#ffffff', letterSpacing: '0.05em', marginBottom: '8px' }}>
+              BANK OF TRUST
+            </h1>
+
+            <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginBottom: '32px' }}>
+              Securing Your Wealth • Empowering Your Future
+            </p>
+
+            <div style={{ width: '100%', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '4px', borderRadius: '999px', marginBottom: '16px' }}>
+              <div style={{ height: '10px', width: `${progress}%`, background: 'linear-gradient(90deg, #10b981, #3b82f6)', borderRadius: '999px', transition: 'width 0.1s linear' }} />
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', fontSize: '0.78rem', color: '#10b981', fontWeight: 600 }}>
+              <span>🔒 256-Bit Encrypted Secure Connection</span>
+              <span>{progress}%</span>
+            </div>
+
+            <button onClick={() => onComplete()} style={{ marginTop: '32px', background: 'transparent', border: 'none', color: '#94a3b8', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 600 }}>
+              Enter Portal Directly →
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     function App() {
+      const [showSplash, setShowSplash] = useState(true);
       const [data, setData] = useState(() => {
         const saved = localStorage.getItem('aura_standalone_bank_state');
         return saved ? JSON.parse(saved) : INITIAL_BANK_DATA;
@@ -241,76 +315,26 @@
         acc.balance -= amt;
 
         const newTx = {
-          id: 'tx_' + Date.now(),
-          customerId: personaId,
-          accountId: fromAccId,
-          type: 'Debit',
-          category: 'Transfer Out',
-          merchant: recipient || 'External Recipient',
-          amount: amt,
-          date: new Date().toISOString().split('T')[0],
-          status: 'Completed',
-          description: `Transfer to ${recipient}`
+          id: 'tx_' + Date.now(), customerId: personaId, accountId: fromAccId, type: 'Debit', category: 'Transfer Out', merchant: recipient || 'External Recipient', amount: amt, date: new Date().toISOString().split('T')[0], status: 'Completed', description: `Transfer to ${recipient}`
         };
 
-        setData(prev => ({
-          ...prev,
-          personas: updatedPersonas,
-          transactions: [newTx, ...prev.transactions]
-        }));
-
+        setData(prev => ({ ...prev, personas: updatedPersonas, transactions: [newTx, ...prev.transactions] }));
         showToast(`Transferred $${amt.toLocaleString()} successfully!`);
-      };
-
-      // Card freeze handler
-      const toggleFreeze = (cardId) => {
-        setData(prev => {
-          const cards = prev.cards.map(c => {
-            if (c.id === cardId) {
-              const next = !c.isFrozen;
-              showToast(next ? 'Card Frozen' : 'Card Activated');
-              return { ...c, isFrozen: next };
-            }
-            return c;
-          });
-          return { ...prev, cards };
-        });
-      };
-
-      // Loan approval handler
-      const approveLoan = (loanId) => {
-        const pln = data.pendingLoans.find(l => l.id === loanId);
-        if (!pln) return;
-
-        let updatedPersonas = { ...data.personas };
-        if (updatedPersonas[pln.customerId]?.accounts[0]) {
-          updatedPersonas[pln.customerId].accounts[0].balance += pln.amount;
-        }
-
-        const newLoan = {
-          id: 'ln_' + Date.now(), customerId: pln.customerId, type: pln.type, totalPrincipal: pln.amount, remainingBalance: pln.amount, interestRate: 5.2, monthlyPayment: Math.round(pln.amount / 36), tenureMonths: 36, status: 'Active'
-        };
-
-        setData(prev => ({
-          ...prev,
-          personas: updatedPersonas,
-          pendingLoans: prev.pendingLoans.filter(l => l.id !== loanId),
-          loans: [...prev.loans, newLoan]
-        }));
-        showToast(`Approved $${pln.amount.toLocaleString()} loan for ${pln.customerName}!`);
       };
 
       return (
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           
+          {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+
           {/* Header */}
           <header className="glass-panel" style={{ borderRadius: 0, padding: '16px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#042f20', fontWeight: 800 }}>
-                AV
+              <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#042f20', fontWeight: 900, fontSize: '1.2rem' }}>
+                BT
               </div>
               <div>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>AURA VAULT COMMERCIAL</h2>
+                <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#f8fafc', letterSpacing: '0.04em' }}>BANK OF TRUST</h2>
                 <span style={{ fontSize: '0.75rem', color: '#10b981' }}>● Core Engine Operational</span>
               </div>
             </div>
@@ -336,26 +360,27 @@
 
           <div style={{ display: 'flex', flex: 1 }}>
             
-            {/* Sidebar */}
+            {/* Sidebar Navigation */}
             <aside className="glass-panel" style={{ width: '250px', borderRadius: 0, padding: '24px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
-                {isAdmin ? 'BANK ADMIN CONTROL' : 'CUSTOMER PORTAL'}
+                {isAdmin ? 'BANK OF TRUST • ADMIN' : 'BANK OF TRUST • CUSTOMER'}
               </span>
 
               {!isAdmin ? (
                 <>
-                  <button onClick={() => setActiveTab('dashboard')} className={`btn ${activeTab === 'dashboard' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Dashboard</button>
-                  <button onClick={() => setActiveTab('transfers')} className={`btn ${activeTab === 'transfers' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Transfers & Wire</button>
-                  <button onClick={() => setActiveTab('cards')} className={`btn ${activeTab === 'cards' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Card Command Hub</button>
-                  <button onClick={() => setActiveTab('loans')} className={`btn ${activeTab === 'loans' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Loans & Financing</button>
-                  <button onClick={() => setActiveTab('savings')} className={`btn ${activeTab === 'savings' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Savings Vaults</button>
+                  <button onClick={() => setActiveTab('dashboard')} className={`btn ${activeTab === 'dashboard' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>🏠 Home Dashboard</button>
+                  <button onClick={() => setActiveTab('accounts')} className={`btn ${activeTab === 'accounts' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>💳 Accounts & Balance</button>
+                  <button onClick={() => setActiveTab('transfers')} className={`btn ${activeTab === 'transfers' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>💸 Payments & Transfers</button>
+                  <button onClick={() => setActiveTab('cards')} className={`btn ${activeTab === 'cards' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>🎴 Card Command Hub</button>
+                  <button onClick={() => setActiveTab('loans')} className={`btn ${activeTab === 'loans' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>📄 Loans & Financing</button>
+                  <button onClick={() => setActiveTab('savings')} className={`btn ${activeTab === 'savings' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>🎯 Savings Vaults</button>
                 </>
               ) : (
                 <>
-                  <button onClick={() => setActiveTab('admin-dashboard')} className={`btn ${activeTab === 'admin-dashboard' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Bank Overview</button>
-                  <button onClick={() => setActiveTab('admin-customers')} className={`btn ${activeTab === 'admin-customers' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Client Accounts</button>
-                  <button onClick={() => setActiveTab('admin-loans')} className={`btn ${activeTab === 'admin-loans' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Loan Approvals ({data.pendingLoans.length})</button>
-                  <button onClick={() => setActiveTab('admin-audit')} className={`btn ${activeTab === 'admin-audit' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>Compliance Audit</button>
+                  <button onClick={() => setActiveTab('admin-dashboard')} className={`btn ${activeTab === 'admin-dashboard' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>🏠 Bank Overview</button>
+                  <button onClick={() => setActiveTab('admin-customers')} className={`btn ${activeTab === 'admin-customers' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>👥 Client Accounts</button>
+                  <button onClick={() => setActiveTab('admin-loans')} className={`btn ${activeTab === 'admin-loans' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>✅ Loan Approvals ({data.pendingLoans.length})</button>
+                  <button onClick={() => setActiveTab('admin-audit')} className={`btn ${activeTab === 'admin-audit' ? 'btn-primary' : 'btn-secondary'}`} style={{ justifyContent: 'flex-start' }}>🛡️ Compliance Audit</button>
                 </>
               )}
             </aside>
@@ -371,7 +396,7 @@
               )}
 
               {/* CUSTOMER VIEWS */}
-              {!isAdmin && activeTab === 'dashboard' && (
+              {!isAdmin && (activeTab === 'dashboard' || activeTab === 'accounts') && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                   <div className="glass-panel" style={{ padding: '32px', background: 'linear-gradient(135deg, rgba(16,185,129,0.15), rgba(15,23,42,0.95))' }}>
                     <span style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase' }}>Aggregate Net Worth</span>
@@ -381,7 +406,7 @@
                     <span className="badge badge-emerald">+4.85% APY Annual Compound Growth</span>
                   </div>
 
-                  <h3 style={{ color: '#fff' }}>Active Customer Accounts</h3>
+                  <h3 style={{ color: '#fff' }}>Active BANK OF TRUST Accounts</h3>
                   <div className="grid-3">
                     {currentPersona.accounts.map(acc => (
                       <div key={acc.id} className="glass-card" style={{ padding: '20px' }}>
@@ -398,7 +423,7 @@
 
               {!isAdmin && activeTab === 'transfers' && (
                 <div className="glass-panel" style={{ padding: '32px', maxWidth: '600px' }}>
-                  <h3 style={{ color: '#fff', marginBottom: '20px' }}>Execute Money Transfer</h3>
+                  <h3 style={{ color: '#fff', marginBottom: '20px' }}>Execute Payments & Transfers</h3>
                   <form onSubmit={(e) => {
                     e.preventDefault();
                     handleTransfer(e.target.fromAcc.value, e.target.recipient.value, e.target.amt.value);
@@ -442,14 +467,6 @@
                             •••• •••• •••• {card.cardNumber.slice(-4)}
                           </div>
                         </div>
-
-                        <button 
-                          onClick={() => toggleFreeze(card.id)}
-                          className={`btn ${card.isFrozen ? 'btn-primary' : 'btn-danger'}`}
-                          style={{ width: '100%' }}
-                        >
-                          {card.isFrozen ? 'Unfreeze Card' : 'Freeze Card Now'}
-                        </button>
                       </div>
                     ))}
                   </div>
@@ -504,7 +521,7 @@
               {isAdmin && activeTab === 'admin-dashboard' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                   <div className="glass-panel" style={{ padding: '32px', background: 'linear-gradient(135deg, rgba(139,92,246,0.15), rgba(15,23,42,0.95))' }}>
-                    <h2 style={{ color: '#fff' }}>Executive Operations Dashboard</h2>
+                    <h2 style={{ color: '#fff' }}>BANK OF TRUST Executive Operations Dashboard</h2>
                     <p style={{ color: '#94a3b8' }}>Commercial Liquidity & Risk Monitoring</p>
                   </div>
 
@@ -517,68 +534,7 @@
                       <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>PENDING UNDERWRITING</span>
                       <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f59e0b' }}>{data.pendingLoans.length} Applications</div>
                     </div>
-                    <div className="glass-panel" style={{ padding: '20px' }}>
-                      <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>CORE SYSTEM HEALTH</span>
-                      <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#3b82f6' }}>99.99% Operational</div>
-                    </div>
                   </div>
-                </div>
-              )}
-
-              {isAdmin && activeTab === 'admin-customers' && (
-                <div className="glass-panel" style={{ padding: '0', overflow: 'hidden' }}>
-                  <table className="data-table">
-                    <thead>
-                      <tr><th>Client Name</th><th>Email</th><th>Role</th><th>KYC Status</th></tr>
-                    </thead>
-                    <tbody>
-                      {Object.values(data.personas).filter(p => p.role === 'customer').map(c => (
-                        <tr key={c.id}>
-                          <td style={{ color: '#fff', fontWeight: 700 }}>{c.name}</td>
-                          <td style={{ color: '#94a3b8' }}>{c.email}</td>
-                          <td><span className="badge badge-purple">{c.tier}</span></td>
-                          <td><span className="badge badge-emerald">{c.kycStatus}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
-              {isAdmin && activeTab === 'admin-loans' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <h3 style={{ color: '#fff' }}>Pending Loan Applications Queue</h3>
-                  {data.pendingLoans.map(l => (
-                    <div key={l.id} className="glass-panel" style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div>
-                        <h4 style={{ color: '#fff' }}>{l.customerName} — {l.type}</h4>
-                        <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Amount: ${l.amount.toLocaleString()} • Purpose: {l.purpose}</div>
-                      </div>
-                      <button onClick={() => approveLoan(l.id)} className="btn btn-primary">
-                        Approve & Disburse Funds
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {isAdmin && activeTab === 'admin-audit' && (
-                <div className="glass-panel" style={{ padding: '0', overflow: 'hidden' }}>
-                  <table className="data-table">
-                    <thead>
-                      <tr><th>Timestamp</th><th>Action</th><th>User</th><th>Severity</th></tr>
-                    </thead>
-                    <tbody>
-                      {data.auditLogs.map(log => (
-                        <tr key={log.id}>
-                          <td>{log.timestamp}</td>
-                          <td style={{ color: '#fff', fontWeight: 700 }}>{log.action}</td>
-                          <td style={{ color: '#3b82f6' }}>{log.user}</td>
-                          <td><span className="badge badge-emerald">{log.severity}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
                 </div>
               )}
 

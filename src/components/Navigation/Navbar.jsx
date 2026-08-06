@@ -34,8 +34,8 @@ export default function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{
-              width: '40px',
-              height: '40px',
+              width: '42px',
+              height: '42px',
               borderRadius: '12px',
               background: 'linear-gradient(135deg, #10b981, #059669)',
               display: 'flex',
@@ -43,11 +43,11 @@ export default function Navbar() {
               justifyContent: 'center',
               boxShadow: '0 0 20px rgba(16, 185, 129, 0.4)'
             }}>
-              <ShieldCheck size={24} color="#042f20" strokeWidth={2.5} />
+              <ShieldCheck size={26} color="#042f20" strokeWidth={2.5} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
-                AURA VAULT <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: '20px', background: 'rgba(16,185,129,0.15)', color: '#10b981', border: '1px solid rgba(16,185,129,0.3)', fontWeight: 700 }}>COMMERCIAL</span>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#f8fafc', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+                BANK OF TRUST <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: '20px', background: 'rgba(16,185,129,0.15)', color: '#10b981', border: '1px solid rgba(16,185,129,0.3)', fontWeight: 700 }}>COMMERCIAL</span>
               </h2>
               <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Activity size={12} color="#10b981" /> {bankData.bankSettings.systemStatus}

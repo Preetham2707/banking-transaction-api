@@ -17,7 +17,7 @@ export const INITIAL_BANK_DATA = {
           name: 'Everyday Checking',
           type: 'Checking',
           accountNumber: '4829104821',
-          iban: 'US89 AURA 0004 8291 0482 101',
+          iban: 'US89 TRUST 0004 8291 0482 101',
           routingNumber: '121000358',
           balance: 24850.40,
           currency: 'USD',
@@ -29,7 +29,7 @@ export const INITIAL_BANK_DATA = {
           name: 'High-Yield Reserve',
           type: 'Savings',
           accountNumber: '9201948271',
-          iban: 'US89 AURA 0009 2019 4827 102',
+          iban: 'US89 TRUST 0009 2019 4827 102',
           routingNumber: '121000358',
           balance: 142500.00,
           currency: 'USD',
@@ -41,7 +41,7 @@ export const INITIAL_BANK_DATA = {
           name: 'Global Tech ETF Portfolio',
           type: 'Investment',
           accountNumber: '3391028472',
-          iban: 'US89 AURA 0003 3910 2847 203',
+          iban: 'US89 TRUST 0003 3910 2847 203',
           routingNumber: '121000358',
           balance: 68320.15,
           currency: 'USD',
@@ -53,7 +53,7 @@ export const INITIAL_BANK_DATA = {
           name: 'Fixed Deposit (12-Mo)',
           type: 'Fixed Deposit',
           accountNumber: '7729103948',
-          iban: 'US89 AURA 0007 7291 0394 804',
+          iban: 'US89 TRUST 0007 7291 0394 804',
           routingNumber: '121000358',
           balance: 25000.00,
           currency: 'USD',
@@ -80,7 +80,7 @@ export const INITIAL_BANK_DATA = {
           name: 'Corporate Operations',
           type: 'Checking',
           accountNumber: '8820194822',
-          iban: 'US89 AURA 0008 8201 9482 201',
+          iban: 'US89 TRUST 0008 8201 9482 201',
           routingNumber: '121000358',
           balance: 1240500.00,
           currency: 'USD',
@@ -92,7 +92,7 @@ export const INITIAL_BANK_DATA = {
           name: 'Treasury Reserve',
           type: 'Savings',
           accountNumber: '9920148293',
-          iban: 'US89 AURA 0009 9201 4829 302',
+          iban: 'US89 TRUST 0009 9201 4829 302',
           routingNumber: '121000358',
           balance: 3500000.00,
           currency: 'USD',
@@ -106,8 +106,8 @@ export const INITIAL_BANK_DATA = {
       role: 'admin',
       name: 'Sarah Jenkins',
       title: 'Senior Vice President of Operations & Compliance',
-      email: 's.jenkins@auravault.bank',
-      phone: '+1 (800) 555-AURA',
+      email: 's.jenkins@bankoftrust.com',
+      phone: '+1 (800) 555-TRUST',
       avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80'
     }
   },
@@ -197,7 +197,7 @@ export const INITIAL_BANK_DATA = {
       accountId: 'acc_sav_202',
       type: 'Credit',
       category: 'Interest Earned',
-      merchant: 'Aura High-Yield Credit',
+      merchant: 'Bank of Trust APY Credit',
       amount: 572.40,
       date: '2026-08-01T00:01:00Z',
       status: 'Completed',
@@ -214,30 +214,6 @@ export const INITIAL_BANK_DATA = {
       date: '2026-08-03T11:20:00Z',
       status: 'Completed',
       description: 'P2P Transfer for Shared Studio Rent'
-    },
-    {
-      id: 'tx_1005',
-      customerId: 'alex_morgan',
-      accountId: 'acc_chk_101',
-      type: 'Debit',
-      category: 'Utilities & Subscriptions',
-      merchant: 'Amazon AWS Cloud Services',
-      amount: 84.50,
-      date: '2026-08-04T08:05:00Z',
-      status: 'Completed',
-      description: 'Monthly Cloud Infrastructure Billing'
-    },
-    {
-      id: 'tx_1006',
-      customerId: 'alex_morgan',
-      accountId: 'acc_chk_101',
-      type: 'Debit',
-      category: 'Dining & Food',
-      merchant: 'Nobu Japanese Dining',
-      amount: 285.00,
-      date: '2026-08-04T20:45:00Z',
-      status: 'Completed',
-      description: 'Team Celebration Dinner'
     }
   ],
 
@@ -270,19 +246,6 @@ export const INITIAL_BANK_DATA = {
       requestedDate: '2026-08-04T16:20:00Z',
       annualIncome: 145000,
       status: 'Pending Review'
-    },
-    {
-      id: 'pln_902',
-      customerId: 'elena_rostova',
-      customerName: 'Elena Rostova',
-      creditScore: 820,
-      type: 'Commercial Real Estate Mortgage',
-      amount: 450000,
-      purpose: 'New Innovation Hub Office Space Acquisition',
-      tenureMonths: 120,
-      requestedDate: '2026-08-05T10:05:00Z',
-      annualIncome: 920000,
-      status: 'Pending Review'
     }
   ],
 
@@ -308,17 +271,6 @@ export const INITIAL_BANK_DATA = {
       deadline: '2027-03-20',
       color: '#3b82f6',
       icon: 'Plane'
-    },
-    {
-      id: 'vlt_03',
-      customerId: 'alex_morgan',
-      title: 'Next-Gen EV Deposit',
-      category: 'Vehicle',
-      targetAmount: 15000,
-      currentAmount: 4800,
-      deadline: '2027-06-15',
-      color: '#8b5cf6',
-      icon: 'Zap'
     }
   ],
 
@@ -332,31 +284,11 @@ export const INITIAL_BANK_DATA = {
       severity: 'Normal',
       status: 'Verified',
       details: 'Wire transfer $250,000.00 to Hyperion Escrow Corp'
-    },
-    {
-      id: 'log_302',
-      timestamp: '2026-08-05T14:10:05Z',
-      action: 'Card Limit Adjusted',
-      user: 'Alex Morgan',
-      ip: '10.0.4.52 (Mobile App)',
-      severity: 'Normal',
-      status: 'Success',
-      details: 'Daily spending limit increased to $15,000.00'
-    },
-    {
-      id: 'log_303',
-      timestamp: '2026-08-05T11:05:44Z',
-      action: 'Multiple Invalid PIN Attempts Blocked',
-      user: 'System Sentinel',
-      ip: '185.220.101.4 (Frankfurt, DE)',
-      severity: 'High Risk',
-      status: 'Flagged',
-      details: 'Automated AML Sentinel temporarily locked external API token'
     }
   ],
 
   bankSettings: {
-    bankName: 'Aura Vault Commercial Trust',
+    bankName: 'BANK OF TRUST',
     routingNumber: '121000358',
     savingsApy: 4.85,
     autoLoanApr: 5.20,
